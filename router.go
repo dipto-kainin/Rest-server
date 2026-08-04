@@ -67,6 +67,10 @@ func (r *Router) DELETE(pattern string, handlers ...HandlerFunc) {
 	r.addRoute("DELETE", pattern, handlers)
 }
 
+func (r *Router) PATCH(pattern string, handlers ...HandlerFunc) {
+	r.addRoute("PATCH", pattern, handlers)
+}
+
 func (r *Router) addRoute(method string, pattern string, handlers []HandlerFunc) {
 	segments := parsePattern(pattern)
 

@@ -54,6 +54,9 @@ func (a *App) PUT(path string, handlers ...HandlerFunc) {
 func (a *App) DELETE(path string, handlers ...HandlerFunc) {
 	a.Router.DELETE(path, handlers...)
 }
+func (a *App) PATCH(path string, handlers ...HandlerFunc) {
+	a.Router.PATCH(path, handlers...)
+}
 func (g *Group) GET(path string, handlers ...HandlerFunc) {
 	full := g.Prefix + path
 	g.app.GET(full, handlers...)
@@ -70,6 +73,10 @@ func (g *Group) PUT(path string, handlers ...HandlerFunc) {
 func (g *Group) DELETE(path string, handlers ...HandlerFunc) {
 	full := g.Prefix + path
 	g.app.DELETE(full, handlers...)
+}
+func (g *Group) PATCH(path string, handlers ...HandlerFunc) {
+	full := g.Prefix + path
+	g.app.PATCH(full, handlers...)
 }
 func (a *App) Use(middleware ...HandlerFunc) {
 	a.Router.Use(middleware...)
